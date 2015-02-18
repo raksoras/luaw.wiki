@@ -1,10 +1,10 @@
-1. Introduction
-2. Getting started: building and installing Luaw
-3. Luaw configuration
-4. Your first Luaw webapp - "Hello world!"
-5. Your second Luaw webapp - "Hello `<user name>`!"
-6. Luaw template views
-7. Your third webapp -   with template views
+1. [[Introduction|Introduction]]
+2. [[Getting started: building and installing Luaw|Getting-Started]]
+3. [[Luaw configuration|Configuring-Luaw]]
+4. [[Your first Luaw webapp - "Hello world!"|Your-First-Luaw-Webapp]]
+5. [[Your second Luaw webapp - "Hello username!"|Your-Second-Luaw-Webapp]]
+6. [[Luaw template views|Luaw-Template-Views]]
+7. [[Your third webapp - with template view|Your-Third-Luaw-Webapp]]
 8. Using Luaw logging framework
 9. Using Luaw response object
 10. Using Luaw async HTTP Client
