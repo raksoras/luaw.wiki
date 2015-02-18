@@ -51,4 +51,4 @@ the string 'helloworld' specifies the URL path this handler will match. It is an
     starting server on port 7001 ...
     ```
 
-5. Now point your browser to [http://localhost:7001/myapp/helloworld](http://localhost:7001/myapp/helloworld) and greet the brave new world! Congratulations, you have successfully written your first Luaw webapp!
+5. Now point your browser to <http://localhost:7001/myapp/helloworld> and greet the brave new world! Congratulations, you have successfully written your first Luaw webapp!
