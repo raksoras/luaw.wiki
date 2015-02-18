@@ -14,7 +14,12 @@ Below is the code for a toy buffering reverse proxy with inline comments explain
 
 ```lua
 --[[
-    Luaw allows you to replace it's default MVC/REST request handler with your own custom HTTP request handler implementation. To override the default HTTP request handler just set Luaw object's request_handler property to your custom Lua function. This function is passed in a low level connection object for each incoming request instead of the normal request and response objects. The function is called on its own separate Luaw coroutine for each HTTP request so you don't have to worry about multithreaded access to same state inside the function.
+    Luaw allows you to replace it's default MVC/REST request handler with your own custom HTTP 
+request handler implementation. To override the default HTTP request handler just set Luaw object's 
+request_handler property to your custom Lua function. This function is passed in a low level connection 
+object for each incoming request instead of the normal request and response objects. The function is 
+called on its own separate Luaw coroutine for each HTTP request so you don't have to worry about 
+multithreaded access to same state inside the function.
 ]]
 
 Luaw.request_handler =  function(conn)
