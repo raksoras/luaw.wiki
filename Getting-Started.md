@@ -5,7 +5,7 @@ Let's build Luaw from its sources. Luaw depends on,
 
 We will first build these dependencies from their sources and then finally build Luaw itself. To build these artifacts you would need [Git](http://git-scm.com/),  [Make](http://www.gnu.org/software/make/) and [autotools](http://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html) setup on your machine.
 
-### Building Lua 5.2
+## Building Lua 5.2
 Lua sources can be downloaded from [here](http://www.lua.org/download.html). Here are the steps to download Lua 5.2 sources and build it for Linux:
 
     curl -R -O http://www.lua.org/ftp/lua-5.2.3.tar.gz
@@ -22,7 +22,7 @@ To build for other OSes replace "linux" from the last two make commands with the
 To see what OSes are supported run ./lua-5.2.3/src/Makefile targets
 
 
-### Building libuv
+## Building libuv
 Luaw uses node.js library libuv to do asynchronous, event based IO in a portable, cross platform  manner. To build libuv:
 
 1. first clone libuv repository
@@ -37,7 +37,7 @@ Luaw uses node.js library libuv to do asynchronous, event based IO in a portable
         make check
         sudo make install
 
-### Building Luaw
+## Building Luaw
 With all dependencies built, now we are ready to build Luaw itself.
 
 1. Clone Luaw repository
