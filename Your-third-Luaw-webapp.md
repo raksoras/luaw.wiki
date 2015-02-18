@@ -1,3 +1,5 @@
+# With template view
+
 In this chapter we will put together all the pieces we have learned about so far - resource handler reading REST path parameters + Luaw template view - to build a toy but nevertheless complete MVC solution with Luaw.
 
 ##Luaw template view
