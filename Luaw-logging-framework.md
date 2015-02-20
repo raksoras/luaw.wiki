@@ -1,10 +1,9 @@
-Luaw comes equipped with logging framework that's modeled after Java's popular log4j logging framework. Like log4j, it allows different destinations for logs (either file system or syslog) and different log levels per package to allow enabling/disabling logging by setting
-runtime properties
+Luaw comes equipped with logging framework that is modeled after Java's popular log4j logging framework. Like log4j, it allows different destinations for logs (either file system or syslog) and different log levels per category to allow enabling/disabling logging at runtime by setting properties.
 
 Luaw's logging is configured at two levels
 
 ##Logging configuration for the whole server
-Configuration related to log destinations is configured in `conf/server.cfg` and applies to all web applications deployed in that server. luaw_log_config section contains this configuration in server.cfg
+Configuration related to log destinations is configured in `conf/server.cfg` and applies to all web applications deployed in that server. `luaw_log_config` section contains this configuration in server.cfg
 ```lua
 luaw_log_config = {
 	log_dir = "/apps/luaw/sample/log",
@@ -42,7 +41,7 @@ Luaw.logging.file {
 }
 ```
 
-Above entry configures root level logging ("root" is a special word) for the entire webapp that applies to all loggers used by the webapp by default unless overridden by more specific logger. It configures all logging to go to log file - whose destination and name is configured in server.cfg - and states only logs with log level ERROR and above should be logged.
+Above entry configures root level logging - "root" is a special word for Luaw - for the entire webapp that applies to all loggers used by the webapp by default unless overridden by more specific logger. It configures all logging to go to log file - whose destination and name is configured in server.cfg - and states only logs with log level ERROR and above should be logged.
 
 ```lua
 Luaw.logging.file {
@@ -51,7 +50,7 @@ Luaw.logging.file {
 }
 ```
 
-Overrides default ("root") logging for the logger "com.myapp" and sets its level to INFO which means for any logger with name starting with "com.myapp", log lines with the log level INFO and above will get logged to the file instead of just ERROR as dictated by the default (root) configuration above. "com.myapp" is a logger name. You can use any name separated by periods. Each part of the name delimited by a period forms logger hierarchy just like log4j. For example, the logger named "com" is a parent to logger name "com.myapp" and any logging configuration defined for "com" is inherited by "com.myapp" unless specififcally overriden on "com.myapp". This makes it easy to fine tune logging levels of different parts of code using loggers arranged in a logical hierarchy.
+Overrides default (`root`) logging for the logger `com.myapp` and sets its level to INFO which means for any logger with name starting with "com.myapp", log lines with the log level INFO and above will get logged to the file instead of just ERROR as dictated by the default (`root`) configuration above. "com.myapp" is a logger name. You can use any name separated by periods. Each part of the name delimited by a period forms logger hierarchy just like log4j. For example, the logger named "com" is a parent to logger named "com.myapp" and any logging configuration defined for "com" is inherited by "com.myapp" unless specifically overriden on "com.myapp". This makes it easy to fine tune logging levels of different parts of code using loggers arranged in a logical hierarchy.
 
 To actually log a line you use code like following:
 
@@ -96,4 +95,4 @@ Luaw.logging.syslog {
 }
 ```
 
-syslog sever and port to use is specified in server.cfg
+syslog sever and port to use are specified in server.cfg
