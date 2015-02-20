@@ -7,8 +7,8 @@ doSomeStuff()
 print("waiting till it's time...")
 timer:wait()
 print('done waiting!')
--- call timer: delete() to free timer resources immediately. If delete() is not called
--- timer resources hang around till Lua's VM garbage collects them
+-- call timer:delete() to free timer resources immediately. If delete() is
+-- not called, timer resources hang around till Lua's VM garbage collects them
 timer:delete()
 ```
 
@@ -26,4 +26,4 @@ timer:sleep(1000)
 print('done waiting!')
 ```
 
-Luaw timers are fully hooked into Luaw's async machinery. Just like any other async call - HTTP client's execute(), for example - timer:wait() or timer:sleep() suspend current Luaw thread till the time is up.
+Luaw timers are fully hooked into Luaw's async machinery. Just like any other async call `timer:wait()` or `timer:sleep()` suspend current Luaw thread till the time is up.
