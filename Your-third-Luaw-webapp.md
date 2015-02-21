@@ -3,7 +3,7 @@
 In this chapter we will put together all the pieces we have learned about so far - resource handler reading REST path parameters + Luaw template view - to build a toy but nevertheless complete MVC solution with Luaw.
 
 ##Luaw template view
-Create a new directory `views` under `luaw_root_dir/webapps/myapp` and add a file named "view-address.lua" to the `views` directory, containing following piece of Luaw template view code from the last chapter:
+Create a new directory `views` under `luaw_root_dir/webapps/myapp` and add a file named `view-address.lua` to the `views` directory, containing following piece of Luaw template view code from the last chapter:
 
 ```lua
 BEGIN 'html'
