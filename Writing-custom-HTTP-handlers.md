@@ -121,19 +121,17 @@ Now test your shiny new proxy server by running following tests:
 
 ## Test 2 - With correct headers
     $ curl -v -H"proxy-host: www.google.com" -H"proxy-url: /" http://127.0.0.1:7001/
-    *   Trying 127.0.0.1...
+    $ curl -v -H"backend-host: www.google.com" -H"backend-url: /" http://127.0.0.1:7001/
+    * About to connect() to 127.0.0.1 port 7001 (#0)
+    *   Trying 127.0.0.1... connected
     * Connected to 127.0.0.1 (127.0.0.1) port 7001 (#0)
     > GET / HTTP/1.1
-    > User-Agent: curl/7.37.1
+    > User-Agent: curl/7.19.7 (i486-pc-linux-gnu) libcurl/7.19.7 OpenSSL/0.9.8k zlib/1.2.3.3 libidn/1.15
     > Host: 127.0.0.1:7001
     > Accept: */*
-    > proxy-host: www.google.com
-    > proxy-url: /
-    >
+    > backend-host: www.google.com
+    > backend-url: /
+    > 
     < HTTP/1.1 200 OK
-    < Content-Type: text/html; charset=ISO-8859-1
-    < Transfer-Encoding: chunked
-    * Server gws is not blacklisted
-    < Server: gws
-
-    (.. followed by the body of the home page at www.google.com)
+    < Vary: Accept-Encoding
+    (.. followed by the other headers and body of the home page at www.google.com)
