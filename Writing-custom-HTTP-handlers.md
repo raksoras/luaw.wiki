@@ -71,7 +71,7 @@ Luaw.request_handler =  function(conn)
            end
         else
             resp:setStatus(400)
-            resp:appendBody("Request must contain headers backend-host and backend-url")
+            resp:appendBody("Request must contain headers backend-host and backend-url\n")
         end
 
         local status, mesg = pcall(resp.flush, resp)
@@ -105,17 +105,19 @@ Now test your shiny new proxy server by running following tests:
 ## Test 1 - Missing required headers
 
     $ curl -v http://127.0.0.1:7001/
-    *   Trying 127.0.0.1...
+    * About to connect() to 127.0.0.1 port 7001 (#0)
+    *   Trying 127.0.0.1... connected
     * Connected to 127.0.0.1 (127.0.0.1) port 7001 (#0)
     > GET / HTTP/1.1
-    > User-Agent: curl/7.37.1
+    > User-Agent: curl/7.19.7 (i486-pc-linux-gnu) libcurl/7.19.7 OpenSSL/0.9.8k zlib/1.2.3.3 libidn/1.15
     > Host: 127.0.0.1:7001
     > Accept: */*
-    >
+    > 
     < HTTP/1.1 400 Bad Request
-    < Content-Length: 50
-    <
-    Headers proxy-host and proxy-url must be present
+    < Content-Length: 58
+    < 
+    Request must contain headers backend-host and backend-url
+    * Connection #0 to host 127.0.0.1 left intact
 
 ## Test 2 - With correct headers
     $ curl -v -H"proxy-host: www.google.com" -H"proxy-url: /" http://127.0.0.1:7001/
