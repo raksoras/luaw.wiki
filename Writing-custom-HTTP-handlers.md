@@ -120,7 +120,7 @@ Now test your shiny new proxy server by running following tests:
     * Connection #0 to host 127.0.0.1 left intact
 
 ## Test 2 - With correct headers
-    $ curl -v -H"proxy-host: www.google.com" -H"proxy-url: /" http://127.0.0.1:7001/
+
     $ curl -v -H"backend-host: www.google.com" -H"backend-url: /" http://127.0.0.1:7001/
     * About to connect() to 127.0.0.1 port 7001 (#0)
     *   Trying 127.0.0.1... connected
