@@ -88,13 +88,13 @@ Luaw.request_handler =  function(conn)
 end
 ```
 
-The last bit of puzzle remaining is how do we actually load this new, shiny custom HTTP handler of ours into Luaw server? To do this, we use a simple trick that is quite flexible and powerful in practice. So far we have been starting our Luaw server with following command in `luaw_roo_dir`
+The last bit of puzzle remaining is how do we actually load this new, shiny custom HTTP handler of ours into Luaw server? To do this, we use a simple trick that is quite flexible and powerful in practice. So far we have been starting our Luaw server with following command in `~/luawsample`
 ```
 ./bin/luaw_server ./conf/server.cfg
 ```
 Where `server.cfg` is a Luaw server configuration file. In reality `luaw_server` binary will read and execute any number of Lua scripts specified as series of command line arguments. The very first one is assumed to be server configuration file and is mandatory. Any number - and any kind - of Lua script files can follow the configuration file and are executed by `luaw_server` in order using the same Lua VM and global environment. We can use this knowledge to load any functions we want into Luaw and hook up into Luaw's internal machinery using any of the public plugin points that Luaw advertises.
 
-To load our custom HTTP handler, just create a file called `proxy-handler.lua` under `luaw_roo_dir/bin` folder and put the above code in it. Then from your command prompt run Luaw like this:
+To load our custom HTTP handler, just create a file called `proxy-handler.lua` under `~/luawsample/bin` folder and put the above code in it. Then from your command prompt run Luaw like this:
 
     ./bin/luaw_server ./conf/server.cfg ./bin/proxy-handler.lua
 
