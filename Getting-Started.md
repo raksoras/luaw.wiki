@@ -93,4 +93,4 @@ In the tree diagram below `~/luawsample` is a directory that you chose in the `m
  +--- webapps          Directory to install Luaw webapps
 ```
 
-This directory structure and its usage is further explained in the next chapter [[Luaw configuration|Configuring-Luaw]]
+This directory structure and its usage is further explained in the chapter [[Luaw configuration|Configuring-Luaw]]
