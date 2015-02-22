@@ -34,7 +34,7 @@ Luaw uses node.js library libuv to do asynchronous, event based IO in a portable
         cd libuv
         git checkout tags/v1.0.0
 
-3. libuv uses autotools, autoconf and libtoolize in its build system. If you machine is not already setup with these, you can use following steps to get these tools. Otherwise skip to step 4 below
+3. libuv uses autotools, autoconf and libtoolize in its build system. If your linux machine is not already setup with these, you can use following steps to get these tools. Otherwise skip to step 4 below
 
         sudo apt-get install autotools-dev
         sudo apt-get install autoconf
