@@ -3,7 +3,7 @@
 In this chapter we will put together all the pieces we have learned about so far - resource handler reading REST path parameters + Luaw template view - to build a toy but nevertheless complete MVC solution with Luaw.
 
 ##Luaw template view
-Create a new directory `views` under `luaw_root_dir/webapps/myapp` and add a file named `view-address.lua` to the `views` directory, containing following piece of Luaw template view code from the last chapter:
+Create a new directory `views` under `~/luawsample/webapps/myapp` and add a file named `view-address.lua` to the `views` directory, containing following piece of Luaw template view code from the last chapter:
 
 ```lua
 BEGIN 'html'
@@ -51,7 +51,7 @@ END 'html'
 ```
 
 ##REST resource handler
-Add a file `handler-address.lua` to `luaw_root_dir/webapps/myapp/handlers` containing following code:
+Add a file `handler-address.lua` to `~/luawsample/webapps/myapp/handlers` containing following code:
 ```lua
 GET 'address/:city/#zip' {
     function(req, resp, pathParams)
@@ -70,10 +70,10 @@ Most interesting line in the handler above is the following return statement fro
 ```lua
 return '/views/view-address.lua', address
 ```
-So far we have been returning a single string from resource handler function (return "Hello World", for example) which Luaw took as a whole response body. This is a second, alternative form. In this form we return two values from the handler function (Lua allows returning multiple values from a function which is very handy) - a string and any other value. Whenever this form is used Luaw automatically interpretes first string returned as a relative path to a Luaw template view and the second value to be a "model" that is to be passed to the "view" defined by the Luaw template view. The Luaw template view path is always relative to the application root (`luaw_root_dir/webapps/myapp` in case of our example here) and always starts with a "/". The second value returned - the "model" - can be of any type - number, string, boolean or a Lua table. Our example resource handler above reads values for city and zip code from its REST path parameters and puts them in a single Lua table which it then returns as a model. Our Luaw template view in the step 1 above - view-address.lua - gets access to this model passed from the resource handler using variable `model`
+So far we have been returning a single string from resource handler function (return "Hello World", for example) which Luaw took as a whole response body. This is a second, alternative form. In this form we return two values from the handler function (Lua allows returning multiple values from a function which is very handy) - a string and any other value. Whenever this form is used Luaw automatically interpretes first string returned as a relative path to a Luaw template view and the second value to be a "model" that is to be passed to the "view" defined by the Luaw template view. The Luaw template view path is always relative to the application root (`~/luawsample/webapps/myapp` in case of our example here) and always starts with a "/". The second value returned - the "model" - can be of any type - number, string, boolean or a Lua table. Our example resource handler above reads values for city and zip code from its REST path parameters and puts them in a single Lua table which it then returns as a model. Our Luaw template view in the step 1 above - view-address.lua - gets access to this model passed from the resource handler using variable `model`
 
 ##Modified web.lua
-Modify *<luaw_root_dir>*/webapps/myapp/web.lua to include the "viewPattern" element that defines a view pattern so Luaw can load any Luaw template view definitions found under "myapp" directory
+Modify ~/luawsample/webapps/myapp/web.lua to include the "viewPattern" element that defines a view pattern so Luaw can load any Luaw template view definitions found under "myapp" directory
 ```lua
 luaw_webapp = {
     resourcePattern = "handler%-.*%.lua",
@@ -83,7 +83,7 @@ luaw_webapp = {
 ##Test your work
 Finally, restart your luaw server by running
 
-    cd luaw_root_dir
+    cd ~/luawsample
     ./bin/luaw_server ./conf/server.cfg
 
 You should see console output similar to this:
