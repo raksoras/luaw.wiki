@@ -2,7 +2,7 @@ Before we can write our first Luaw webapp we need to configure our Luaw server w
 
 Like Tomcat, Luaw allows deploying multiple web apps in a single Luaw server. Settings configured in server.cfg apply to the whole server, that is, they apply to all webapps that are deployed in that server. Settings specific to each webapps are configured using "web.lua" file per webapp.
 
-`make INSTALL_ROOT=luaw_root_dir install` step from the last chapter should have created the standard directory structure for you and put sample server.cfg file under `luaw_root_dir/conf` directory. You can use this server.cfg as a starting point for defining your configuration. Open your conf/server.cfg and take a look.
+`make INSTALL_ROOT=~/luawsample install` step from the last chapter should have created the standard directory structure for you and put sample server.cfg file under `~/luawsample/conf` directory. You can use this server.cfg as a starting point for defining your configuration. Open your conf/server.cfg and take a look.
 
 ##Server configuration
 
@@ -40,10 +40,10 @@ Finally, `luaw_webapp_config` section specifies location of directory that house
 
 ## webapp configuration
 
-Like Tomcat, Luaw allows deploying multiple webapps in a single Luaw server. These webapps are deployed under `luaw_root_dir/webapps`. Here is a directory layout of a Luaw server that has two webapps - `myapp1` and `myapp2` - deployed in it:
+Like Tomcat, Luaw allows deploying multiple webapps in a single Luaw server. These webapps are deployed under `~/luawsample/webapps`. Here is a directory layout of a Luaw server that has two webapps - `myapp1` and `myapp2` - deployed in it:
 
 ```
-luaw_root_dir
+~/luawsample
  |
  +--- bin
  |
