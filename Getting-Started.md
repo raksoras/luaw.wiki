@@ -72,7 +72,7 @@ With all dependencies built, now we are ready to build Luaw itself.
 
 ## Luaw directory structure
 
-In the tree diagram below `~/luawsample` is a directory that you chose in the `make intsall` step above. It will act as a root for Luaw server's directory structure. The `make install` step will create following directory structure under `luaw_root_dir`
+In the tree diagram below `~/luawsample` is a directory that you chose in the `make intsall` step above. It will act as a root for Luaw server's directory structure. The `make install` step will create following directory structure under `~/luawsample`
 
 ```
 ~/luawsample
