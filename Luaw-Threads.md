@@ -3,8 +3,10 @@ Luaw allows developer to spawn user threads to execute multiple tasks in paralle
 Here is a small example of user threads' usage. It uses async HTTP client introduced in last chapter to do two HTTP calls in parallel using user threads, waits till both of them return and then processes both the responses received. It is an example of common scatter/gather pattern frequently encountered in service oriented architecture and illustrates how Luaw's user threads nicely complement Luaw's async HTTP client's functionality
 
 ```lua
+local http_lib = require('luaw_http')
+
 local function parallelHttpRequest(host, url)
-    local clientReq = Luaw.newClientHttpRequest()
+    local clientReq = http_lib.newClientHttpRequest()
     clientReq.hostName = host
     clientReq.method = 'GET'
     clientReq.url = url
@@ -13,7 +15,8 @@ local function parallelHttpRequest(host, url)
     return clientResp
 end
 
-local scheduler = Luaw.scheduler
+local scheduler = require("luaw_scheduler")
+
 -- do two HTTP request in parallel
 local threadCtx1 = scheduler.startUserThread(parallelHttpRequest, "www.google.com", "/")
 local threadCtx2 = scheduler.startUserThread(parallelHttpRequest, "www.facebook.com", "/")
@@ -26,9 +29,9 @@ local clientResp1 = threadCtx1.result
 local clientResp2 = threadCtx2.result
 ```
 
-1. You use `Luaw.scheduler.startUserThread(function, ...)` to start a new user thread. First argument to this method must be a "thread function" that is to be run by the thread being spawn. This function argument may be followed by variable number of arguments which are passed to the thread function as its arguments. In case of the example above our thread function is `parallelHttpRequest` which takes two arguments - a hostname and a URL. These two arguments are passed in `Luaw.scheduler.startUserThread()` after the thread function in the same order. `Luaw.scheduler.startUserThread()` reuses internally pooled coroutine - if one is available - to run the thread function provided so this call is really cheap.
+1. You use `scheduler.startUserThread(function, ...)` to start a new user thread. First argument to this method must be a "thread function" that is to be run by the thread being spawn. This function argument may be followed by variable number of arguments which are passed to the thread function as its arguments. In case of the example above our thread function is `parallelHttpRequest` which takes two arguments - a hostname and a URL. These two arguments are passed in `scheduler.startUserThread()` after the thread function in the same order. `scheduler.startUserThread()` reuses internally pooled coroutine - if one is available - to run the thread function provided so this call is really cheap.
 
-2. `Luaw.scheduler.startUserThread()` returns a thread context which you can pass to `scheduler.join()` to wait on the thread to complete. `scheduler.join()` accepts variable number of thread contexts so you can wait on more than one thread in a single call. `scheduler.join()` doesn't return till all the threads passed into it have finished executing.
+2. `scheduler.startUserThread()` returns a thread context which you can pass to `scheduler.join()` to wait on the thread to complete. `scheduler.join()` accepts variable number of thread contexts so you can wait on more than one thread in a single call. `scheduler.join()` doesn't return till all the threads passed into it have finished executing.
 
 3. Value returned by the thread function (`parallelHttpRequest` in our case) can be retrieved as `threadCtx.result`. Thread function should return only single value (Lua allows functions to return multiple values). If there is a need to return multiple values from the thread function, the function can stuff them all inside a single Lua table with different keys (i.e. property names) and return the Lua table instead.
 
