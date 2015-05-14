@@ -3,8 +3,10 @@ Luaw comes equipped with curl like async HTTP client. It is fully asynchronous. 
 The Luaw HTTP client is modeled by two objects: clientHttpRequest and clientHttpResponse. Here is a small example of Luaw's HTTP client's usage:
 
 ```lua
+local http_lib = require('luaw_http')
+
 -- set up HTTP request
-local clientReq = Luaw.newClientHttpRequest()
+local clientReq = http_lib.newClientHttpRequest()
 clientReq.hostName = "www.google.com"
 -- OR alternatively,
 clientReq.hostIP = "74.125.25.106"
