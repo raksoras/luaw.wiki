@@ -32,11 +32,13 @@ Next put following code in "handler-helloworld.lua":
     }
     ```
 
-	`registerHandler()` registers a Lua function with URL pattern. `method` specifies HTTP method used by the handler. The valid values for method are 'GET', 'POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS', 'TRACE' or 'CONNECT' corresponding to respective HTTP methods. There is also a catch-all, uber method called  'SERVICE' that you can use in case you want to handle any HTTP request irrespective of its method.
+	`registerHandler()` registers a Lua function with URL pattern. 
 
-the string `path` specifies the URL path this handler will match. It is analogus to Sinatra's route. 
+       `method` specifies HTTP method used by the handler. Valid values for method are 'GET', 'POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS', 'TRACE' or 'CONNECT' corresponding to respective HTTP methods. There is also a catch-all, uber method called  'SERVICE' that you can use in case you want to match any HTTP request irrespective of its method. 
 
-	Finally, `handler` specifies the Lua function that is run whenever incoming HTTP request matches `path` and `method` attributes declared for the handler. In the example above, the handler will be invoked for all GET methods made for `/myapp/helloworld` URL. The function is passed incoming HTTP request, HTTP response to write to and any REST path parameters defined on the resources. We will see how to use all three of these objects in subsequent chapters. For now, we just want to follow the age old rite of passage and say "Hello World!" to the browser. Simply returning the string "Hello World!" from our function is sufficient to achieve this. Later we will see more sophisticated ways of forming and returning response using response object and Luaw template views.
+       `path` specifies the URL path this handler will match. It is analogus to Sinatras route. 
+
+       Finally, `handler` specifies the Lua function that is run whenever incoming HTTP request matches `path` and `method` attributes declared for the handler. The handler in the above example will be invoked for all GET methods made for `/myapp/helloworld` URL. The function is passed incoming HTTP request, HTTP response to write to and any REST path parameters defined on the resources. We will see how to use all three of these objects in subsequent chapters. For now, we just want to follow the age old rite of passage and say "Hello World!" to the browser. Simply returning the string "Hello World!" from our function is sufficient to achieve this. Later we will see more sophisticated ways of forming and returning response using response object and Luaw template views.
 
 4. Now we are ready to start the server. To do this switch to `~/luawsample` and run Luaw server like this:
 
