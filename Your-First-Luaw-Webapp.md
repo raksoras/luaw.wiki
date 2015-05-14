@@ -22,17 +22,21 @@ Luaw comes equipped with [Ruby's Sinatra](http://www.sinatrarb.com/) like web fr
 3. Now we will write our first resource handler. create a directory `handlers` under `~/luawsample/webapps/myapp` and create a file named `handler-helloworld.lua` under it. The choice of the directory name "handlers" is purely arbitrary. All that matters is that handler's file name matches the pattern `handler%-.*%.lua` that we have specified in web.lua. Luaw will traverse all folders under `~/luawsample/webapps/myapp` looking for handler files to load that match the pattern. This means we could have placed handler-helloworld.lua directly under ~/luawsample/webapps/myapp and it would have still worked. It's probably a better practice to put them in their own directory like "handlers" from the point of view of clean code organization though.
 Next put following code in "handler-helloworld.lua":
     ```lua
-    GET 'helloworld' {
-        function(req, resp, pathParams)
-             return "Hello World!"
+    registerHandler {
+        method = 'GET',
+        path = 'helloworld',
+
+        handler = function(req, resp, pathParams)
+            return "Hello World!"
         end
     }
     ```
 
-	In the code above GET identifies the HTTP method this handler will service. Other methods available are POST, PUT, DELETE, HEAD, OPTIONS, TRACE and CONNECT corresponding to respective HTTP methods. There is also a catch-all, uber method called  SERVICE that you can use in case you want to handle any HTTP request irrespective of its method.
-the string 'helloworld' specifies the URL path this handler will match. It is analogus to Sinatra's route. It means this handler will be invoked for all GET methods made on `/myapp/helloworld` URL.
+	`registerHandler()` registers a Lua function with URL pattern. `method` specifies HTTP method used by the handler. The valid values for method are 'GET', 'POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS', 'TRACE' or 'CONNECT' corresponding to respective HTTP methods. There is also a catch-all, uber method called  'SERVICE' that you can use in case you want to handle any HTTP request irrespective of its method.
 
-	Finally, the function in the above example is the actual code that runs whenever `/myapp/helloworld` is requested. The function is passed incoming HTTP request, HTTP response to write to and any REST path parameters defined on the resources. We will see how to use all three of these objects in subsequent chapters. For now, we just want to follow the age old rite of passage and say "Hello World!" to the browser. Simply returning the string "Hello World!" from our function is sufficient to achieve this. Later we will see more sophisticated ways of forming and returning response using response object and Luaw template views.
+the string `path` specifies the URL path this handler will match. It is analogus to Sinatra's route. 
+
+	Finally, `handler` specifies the Lua function that is run whenever incoming HTTP request matches `path` and `method` attributes declared for the handler. In the example above, the handler will be invoked for all GET methods made for `/myapp/helloworld` URL. The function is passed incoming HTTP request, HTTP response to write to and any REST path parameters defined on the resources. We will see how to use all three of these objects in subsequent chapters. For now, we just want to follow the age old rite of passage and say "Hello World!" to the browser. Simply returning the string "Hello World!" from our function is sufficient to achieve this. Later we will see more sophisticated ways of forming and returning response using response object and Luaw template views.
 
 4. Now we are ready to start the server. To do this switch to `~/luawsample` and run Luaw server like this:
 
