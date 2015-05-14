@@ -6,8 +6,11 @@ So far we have seen two ways to return response body from resource handler:
 However, Luaw does offer finer grain control over response generation from resource handler should you need it. Remember the resource handler function is passed in both request and response object like this:
 
 ```lua
-GET '/user/:username' {
-    function(req, resp, pathParams)
+registerHandler {
+    method = 'GET',
+    path = '/user/:username',
+
+    handler = function(req, resp, pathParams)
         return "Hello "..pathParams.username.."!"
     end
 }
