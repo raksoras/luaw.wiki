@@ -26,5 +26,5 @@ local respHeaders = clientResp.headers
 local respBody = clientResp:getBody()
 ```
 
-In fact, Luaw's built in HTTP client allows even more fine grained control over various stages of HTTP request execution and parsing of the HTTP response received from the server, similar to what we saw in the chapter "Advanced Topic I - Using Response Object" which was about server's HTTP response. 
+In fact, Luaw's built in HTTP client allows even more fine grained control over various stages of HTTP request execution and parsing of the HTTP response received from the server, similar to what we saw in the chapter "Using Response Object" which was about server's HTTP response. 
 
