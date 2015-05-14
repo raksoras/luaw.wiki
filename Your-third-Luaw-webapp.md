@@ -53,8 +53,11 @@ END 'html'
 ##REST resource handler
 Add a file `handler-address.lua` to `~/luawsample/webapps/myapp/handlers` containing following code:
 ```lua
-GET 'address/:city/#zip' {
-    function(req, resp, pathParams)
+registerHandler {
+    method = 'GET',
+    path = 'address/:city/#zip',
+
+    handler = function(req, resp, pathParams)
         address = {
             city = pathParams.city,
             zip = pathParams.zip
