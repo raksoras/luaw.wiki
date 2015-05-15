@@ -100,7 +100,7 @@ To load our custom HTTP handler, just create a file called `proxy-handler.lua` u
 
     ./bin/luaw_server ./conf/server.cfg ./bin/proxy-handler.lua
 
-`luaw_server` will run your `proxy-handler.lua` after it has initialized itself. The script in `proxy-handler.lua` then takes care of replacing Luaw's default HTTP request handler with the custom one we just wrote by assigning the custom handler function to `Luaw.request_handler` property.
+`luaw_server` will run your `proxy-handler.lua` after it has initialized itself. The script in `proxy-handler.lua` then takes care of replacing Luaw's default HTTP request handler with the custom one we just wrote by assigning the custom handler function to `http_lib.request_handler` property.
 
 Now test your shiny new proxy server by running following tests:
 
