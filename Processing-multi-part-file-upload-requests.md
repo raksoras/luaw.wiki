@@ -35,7 +35,7 @@ registerHandler {
 }
 ```
 
-2. Now create a filed called `handler-fileupload-process.lua` in `webapps/myapp` and put following code in it. This is the actual resource handler that receives the files being uploaded.
+2. Now create a file called `handler-fileupload-process.lua` in `webapps/myapp` and put following code in it. This is the actual resource handler that receives the files being uploaded.
 
 ```Lua
 local function append(buffer, str)
