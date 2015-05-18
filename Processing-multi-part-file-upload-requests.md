@@ -7,13 +7,13 @@ The multipart request iterator returns parsed token type along with the parsed c
 Here is the example from Luaw `samples` directory that explains how Luaw application can handle file upload request.
 
 1. Create a file called `handler-fileupload-display.lua` in `webapps/myapp` directory and put following code in it. This handle will render file upload form that you will use to upload two files simultaneously
-```Lua
-registerHandler {
-    method = 'GET',
-    path = 'showform',
+    ```Lua
+    registerHandler {
+        method = 'GET',
+        path = 'showform',
 
-	handler = function(req, resp, pathParams)
-	    return [[
+        handler = function(req, resp, pathParams)
+            return [[
             <!DOCTYPE html>
             <html lang="en">
                 <head>
@@ -31,8 +31,8 @@ registerHandler {
                 </body>
             </html>
         ]]
-	end
-}
+        end
+     }
 ```
 
 2. Now create a file called `handler-fileupload-process.lua` in `webapps/myapp` and put following code in it. This is the actual resource handler that receives the files being uploaded.
@@ -67,4 +67,3 @@ registerHandler {
 ```
 
 3. Now point your browser to [http://localhost:7001/myapp/showform]. It should display a HTML form that allows you to upload two files along with two usual text input field. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
-
