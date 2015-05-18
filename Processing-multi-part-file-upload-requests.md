@@ -30,40 +30,40 @@ Here is the example from Luaw `samples` directory that explains how Luaw applica
                     </form>
                 </body>
             </html>
-        ]]
+            ]]
         end
      }
 ```
 
 2. Now create a file called `handler-fileupload-process.lua` in `webapps/myapp` and put following code in it. This is the actual resource handler that receives the files being uploaded.
-```Lua
-local function append(buffer, str)
-    if (str) then
-        table.insert(buffer, str)
-        table.insert(buffer, ", ")
+    ```Lua
+    local function append(buffer, str)
+        if (str) then
+            table.insert(buffer, str)
+            table.insert(buffer, ", ")
+        end
     end
-end
 
-registerHandler {
-    method = 'POST',
-    path = 'filesupload',
+    registerHandler {
+        method = 'POST',
+        path = 'filesupload',
 
 	handler = function(req, resp, pathParams)
 	    if (req:isMultipart()) then
-            local token, fieldName, fileName, contentType
-            local buffer = {}
-            for token, fieldName, fileName, contentType in req:multiPartIterator() do
-                append(buffer, tostring(token))
-                append(buffer, fieldName)
-                append(buffer, fileName)
-                append(buffer, contentType)
-                table.insert(buffer,"\n")
-            end
-            return table.concat(buffer)
+                local token, fieldName, fileName, contentType
+                local buffer = {}
+                for token, fieldName, fileName, contentType in req:multiPartIterator() do
+                    append(buffer, tostring(token))
+                    append(buffer, fieldName)
+                    append(buffer, fileName)
+                    append(buffer, contentType)
+                    table.insert(buffer,"\n")
+                end
+                return table.concat(buffer)
 	    end
 	    return "Not a multi-part file upload"
 	end
-}
-```
+    }
+    ```
 
 3. Now point your browser to [http://localhost:7001/myapp/showform]. It should display a HTML form that allows you to upload two files along with two usual text input field. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
