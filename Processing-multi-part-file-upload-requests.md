@@ -67,4 +67,5 @@ registerHandler {
 }
 ```
 
-3. Now point your browser to http://localhost:7001/myapp/showform. It should display a HTML form that allows you to upload two files along with two usual text input field. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
+
+3. Now point your browser to [http://localhost:7001/myapp/showform]. It should display a HTML form that allows you to upload two files along with two usual text input field. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
