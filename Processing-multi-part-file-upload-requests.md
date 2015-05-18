@@ -45,7 +45,6 @@ local function append(buffer, str)
     end
 end
 
-
 registerHandler {
     method = 'POST',
     path = 'filesupload',
