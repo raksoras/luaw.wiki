@@ -5,7 +5,7 @@
 5. [[Your second Luaw webapp|Your-Second-Luaw-Webapp]]
 6. [[Luaw template views|Luaw-Template-Views]]
 7. [[Your third Luaw webapp|Your-Third-Luaw-Webapp]]
-8. [[Processing multi-part file upload requests|Processing-multi-part-file-upload-requests]]
+8. [[Multi-part file upload requests|Processing-multi-part-file-upload-requests]]
 9. [[Luaw logging framework|Luaw-logging-framework]]
 10. [[Luaw response object|Luaw-Response-Object]]
 11. [[Luaw async HTTP Client|Luaw-HTTP-Client]]
