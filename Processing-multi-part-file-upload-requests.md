@@ -48,7 +48,7 @@ Here is the example from Luaw `samples` directory that explains how Luaw applica
         method = 'POST',
         path = 'filesupload',
 
-	handler = function(req, resp, pathParams)
+        handler = function(req, resp, pathParams)
 	    if (req:isMultipart()) then
                 local token, fieldName, fileName, contentType
                 local buffer = {}
@@ -62,8 +62,8 @@ Here is the example from Luaw `samples` directory that explains how Luaw applica
                 return table.concat(buffer)
 	    end
 	    return "Not a multi-part file upload"
-	end
+       end
     }
     ```
 
-3. Now point your browser to <http://localhost:7001/myapp/showform>. It should display a HTML form that allows you to upload two files along with two usual text input field. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
+3. Now point your browser to <http://localhost:7001/myapp/showform>. It should display a HTML form that allows you to upload two files simultaneously along with two usual text input fields. Fill those fields with some text, select two files from your local directory to upload and hit submit. See what happens :)
