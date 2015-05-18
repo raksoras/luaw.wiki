@@ -6,7 +6,7 @@ The multipart request iterator returns parsed token type along with the parsed c
 
 Here is the example from Luaw `samples` directory that explains how Luaw application can handle file upload request.
 
-1. Create a file called `handler-fileupload-display.lua` and put following code in it. This handle will render file upload form that you will use to upload two files simultaneously
+1. Create a file called `handler-fileupload-display.lua` in `webapps/myapp` directory and put following code in it. This handle will render file upload form that you will use to upload two files simultaneously
 ```Lua
 registerHandler {
     method = 'GET',
@@ -31,6 +31,39 @@ registerHandler {
                 </body>
             </html>
         ]]
+	end
+}
+```
+
+2. Now create a filed called `handler-fileupload-process.lua` in `webapps/myapp` and put following code in it. This is the actual resource handler that receives the files being uploaded.
+
+```Lua
+local function append(buffer, str)
+    if (str) then
+        table.insert(buffer, str)
+        table.insert(buffer, ", ")
+    end
+end
+
+
+registerHandler {
+    method = 'POST',
+    path = 'filesupload',
+
+	handler = function(req, resp, pathParams)
+	    if (req:isMultipart()) then
+            local token, fieldName, fileName, contentType
+            local buffer = {}
+            for token, fieldName, fileName, contentType in req:multiPartIterator() do
+                append(buffer, tostring(token))
+                append(buffer, fieldName)
+                append(buffer, fileName)
+                append(buffer, contentType)
+                table.insert(buffer,"\n")
+            end
+            return table.concat(buffer)
+	    end
+	    return "Not a multi-part file upload"
 	end
 }
 ```
