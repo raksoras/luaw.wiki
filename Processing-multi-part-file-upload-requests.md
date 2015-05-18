@@ -49,7 +49,7 @@ Here is the example from Luaw `samples` directory that explains how Luaw applica
         path = 'filesupload',
 
         handler = function(req, resp, pathParams)
-	    if (req:isMultipart()) then
+            if (req:isMultipart()) then
                 local token, fieldName, fileName, contentType
                 local buffer = {}
                 for token, fieldName, fileName, contentType in req:multiPartIterator() do
@@ -60,7 +60,7 @@ Here is the example from Luaw `samples` directory that explains how Luaw applica
                     table.insert(buffer,"\n")
                 end
                 return table.concat(buffer)
-	    end
+            end
 	    return "Not a multi-part file upload"
        end
     }
